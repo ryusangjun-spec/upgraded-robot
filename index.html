@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Blog</title>
+<script>
+(function () {
+  var stored = localStorage.getItem("theme");
+  var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<header class="site-header container">
+  <a class="site-title" href="index.html">My Blog</a>
+  <nav class="site-nav">
+    <button id="theme-toggle" type="button" aria-label="테마 전환">
+      <span class="theme-icon-light">🌙</span>
+      <span class="theme-icon-dark">☀️</span>
+    </button>
+  </nav>
+</header>
+
+<main class="container">
+  <ul id="post-list" class="post-list"></ul>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 My Blog</p>
+</footer>
+
+<script src="vendor/marked.min.js"></script>
+<script type="module" src="js/theme.js"></script>
+<script type="module" src="js/render-list.js"></script>
+</body>
+</html>
