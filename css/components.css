@@ -11,10 +11,15 @@
   cursor: pointer;
   font-size: 1rem;
   line-height: 1;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 #theme-toggle:hover {
   border-color: var(--color-accent);
+}
+
+[data-theme="dark"] #theme-toggle:hover {
+  box-shadow: var(--shadow-glow);
 }
 
 .theme-icon-dark {
@@ -33,21 +38,43 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: var(--space-3);
 }
 
 .post-card {
+  position: relative;
+  overflow: hidden;
   padding: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.post-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  opacity: 0.55;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+}
+
+[data-theme="dark"] .post-card:hover {
+  box-shadow: var(--shadow-glow), var(--shadow-card);
 }
 
 .post-card-title {
   margin: 0 0 var(--space-1);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
 .post-card-title a {
@@ -60,8 +87,9 @@
 }
 
 .post-meta {
-  color: var(--color-fg-muted);
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  color: var(--color-accent-2);
+  font-size: 0.8rem;
   margin-bottom: var(--space-1);
 }
 
@@ -76,15 +104,19 @@
 
 .tag {
   display: inline-block;
-  font-size: 0.75rem;
-  padding: 0.15em 0.6em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.2em 0.65em;
   border-radius: 999px;
-  background: var(--color-code-bg);
-  color: var(--color-fg-muted);
+  border: 1px solid var(--color-accent-2);
+  color: var(--color-accent-2);
+  background: color-mix(in srgb, var(--color-accent-2) 10%, transparent);
 }
 
 .post-header {
   margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .post-header h1 {
@@ -101,4 +133,6 @@
 .back-link {
   display: inline-block;
   margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
 }
