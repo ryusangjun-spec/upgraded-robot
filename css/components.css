@@ -1,3 +1,15 @@
+.site-nav a {
+  text-decoration: none;
+  color: var(--color-fg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  transition: color 0.15s ease;
+}
+
+.site-nav a:hover {
+  color: var(--color-accent);
+}
+
 #theme-toggle {
   display: inline-flex;
   align-items: center;

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2048 - My Blog</title>
+<script>
+(function () {
+  var stored = localStorage.getItem("theme");
+  var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<header class="site-header container">
+  <a class="site-title" href="index.html">My Blog</a>
+  <nav class="site-nav">
+    <a href="game.html">2048</a>
+    <button id="theme-toggle" type="button" aria-label="테마 전환">
+      <span class="theme-icon-light">🌙</span>
+      <span class="theme-icon-dark">☀️</span>
+    </button>
+  </nav>
+</header>
+
+<main class="container game-page">
+  <section class="hero">
+    <p class="hero-tag">// 미니 게임</p>
+    <h1 class="hero-heading">2048</h1>
+  </section>
+
+  <div class="game-panel">
+    <div class="scoreboard">
+      <div class="score-box">
+        <span class="score-label">SCORE</span>
+        <span id="score-value" class="score-value">0</span>
+      </div>
+      <div class="score-box">
+        <span class="score-label">BEST</span>
+        <span id="best-score-value" class="score-value">0</span>
+      </div>
+    </div>
+    <button id="reset-button" class="btn-reset" type="button">새 게임</button>
+  </div>
+
+  <div class="game-board-wrap">
+    <div id="game-board" class="game-board" role="grid" aria-label="2048 보드"></div>
+    <div id="game-message" class="game-message" hidden>
+      <p id="game-message-text" class="game-message-text"></p>
+      <button id="game-message-continue" class="btn-reset" type="button" hidden>계속하기</button>
+    </div>
+  </div>
+
+  <p class="game-help">방향키 또는 화면을 스와이프해서 타일을 밀어보세요.</p>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 My Blog</p>
+</footer>
+
+<script type="module" src="js/theme.js"></script>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

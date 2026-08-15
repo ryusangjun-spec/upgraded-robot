@@ -1,0 +1,204 @@
+/* 2048 게임 전용 스타일. css/tokens.css의 CSS 변수를 재사용해 기존 사이트와 톤을 맞춘다. */
+
+.game-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-panel {
+  width: 100%;
+  max-width: min(92vw, 420px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.scoreboard {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.score-box {
+  min-width: 5.5rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.score-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-2);
+}
+
+.score-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-fg);
+}
+
+.btn-reset {
+  padding: 0.5em 1em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-elevated);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-reset:hover {
+  border-color: var(--color-accent);
+}
+
+[data-theme="dark"] .btn-reset:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+.game-board-wrap {
+  position: relative;
+  width: 100%;
+  max-width: min(92vw, 420px);
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+  padding: var(--space-1);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  touch-action: none;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius);
+  background: var(--color-code-bg);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--color-fg);
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.tile[data-value="2"],
+.tile[data-value="4"] {
+  background: var(--color-code-bg);
+  color: var(--color-fg);
+}
+
+.tile[data-value="8"],
+.tile[data-value="16"] {
+  background: color-mix(in srgb, var(--color-accent-2) 25%, var(--color-bg-elevated));
+  color: var(--color-fg);
+}
+
+.tile[data-value="32"],
+.tile[data-value="64"] {
+  background: color-mix(in srgb, var(--color-accent-2) 55%, var(--color-bg-elevated));
+  color: var(--color-bg);
+}
+
+.tile[data-value="128"],
+.tile[data-value="256"],
+.tile[data-value="512"] {
+  background: color-mix(in srgb, var(--color-accent) 55%, var(--color-bg-elevated));
+  color: var(--color-bg);
+}
+
+.tile[data-value="1024"],
+.tile[data-value="2048"] {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  color: var(--color-bg);
+  font-size: 1.2rem;
+}
+
+[data-theme="dark"] .tile[data-value="1024"],
+[data-theme="dark"] .tile[data-value="2048"] {
+  box-shadow: var(--shadow-glow);
+}
+
+.game-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  text-align: center;
+  border-radius: var(--radius);
+  border: 1px dashed var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.game-message[hidden] {
+  display: none;
+  pointer-events: none;
+}
+
+.game-message-text {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--color-fg);
+}
+
+[data-theme="dark"] .game-message-text {
+  text-shadow: var(--shadow-glow);
+}
+
+.game-help {
+  margin-top: var(--space-3);
+  color: var(--color-fg-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .game-panel {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .scoreboard {
+    justify-content: center;
+  }
+
+  .tile {
+    font-size: 1.1rem;
+  }
+
+  .tile[data-value="1024"],
+  .tile[data-value="2048"] {
+    font-size: 0.95rem;
+  }
+
+  .game-message-text {
+    font-size: 1rem;
+  }
+}
