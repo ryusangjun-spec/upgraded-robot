@@ -1,0 +1,175 @@
+/* 픽셀 아트 에디터 전용 스타일. css/tokens.css의 CSS 변수를 재사용해 기존 사이트와 톤을 맞춘다. */
+
+.pixel-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pixel-workspace {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  width: 100%;
+  max-width: min(92vw, 720px);
+}
+
+.pixel-grid-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.pixel-grid {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  grid-template-rows: repeat(16, 1fr);
+  gap: 1px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: min(92vw, 480px);
+  touch-action: none;
+}
+
+.pixel-cell {
+  aspect-ratio: 1 / 1;
+  background: var(--color-bg-elevated);
+  cursor: pointer;
+}
+
+.pixel-cell[data-empty="true"] {
+  background-image: linear-gradient(45deg, var(--color-border) 25%, transparent 25%, transparent 75%, var(--color-border) 75%),
+    linear-gradient(45deg, var(--color-border) 25%, transparent 25%, transparent 75%, var(--color-border) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.pixel-sidebar {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.current-color-box {
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.score-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-2);
+}
+
+.current-color-swatch {
+  width: 100%;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  margin: var(--space-1) 0;
+}
+
+#custom-color-picker {
+  width: 100%;
+  height: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-elevated);
+  cursor: pointer;
+}
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.palette-swatch {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.palette-swatch.is-selected {
+  border-color: var(--color-accent);
+}
+
+[data-theme="dark"] .palette-swatch.is-selected {
+  box-shadow: var(--shadow-glow);
+}
+
+.pixel-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.btn {
+  padding: 0.5em 1em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-elevated);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--color-accent);
+}
+
+[data-theme="dark"] .btn:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+#eraser-button.is-active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.pixel-help {
+  margin-top: var(--space-3);
+  color: var(--color-fg-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .pixel-workspace {
+    flex-direction: column;
+  }
+
+  .pixel-sidebar {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .pixel-tools {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .pixel-tools .btn {
+    flex: 1 1 auto;
+  }
+}

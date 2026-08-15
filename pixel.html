@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>픽셀 아트 에디터 - My Blog</title>
+<script>
+(function () {
+  var stored = localStorage.getItem("theme");
+  var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pixel.css">
+</head>
+<body>
+<header class="site-header container">
+  <a class="site-title" href="index.html">My Blog</a>
+  <nav class="site-nav">
+    <a href="game.html">2048</a>
+    <a href="pixel.html">픽셀 아트</a>
+    <button id="theme-toggle" type="button" aria-label="테마 전환">
+      <span class="theme-icon-light">🌙</span>
+      <span class="theme-icon-dark">☀️</span>
+    </button>
+  </nav>
+</header>
+
+<main class="container pixel-page">
+  <section class="hero">
+    <p class="hero-tag">// 미니 툴</p>
+    <h1 class="hero-heading">픽셀 아트 에디터</h1>
+  </section>
+
+  <div class="pixel-workspace">
+    <div class="pixel-grid-wrap">
+      <div id="pixel-grid" class="pixel-grid" role="grid" aria-label="16x16 픽셀 캔버스"></div>
+    </div>
+
+    <aside class="pixel-sidebar">
+      <div class="current-color-box">
+        <span class="score-label">현재 색상</span>
+        <div id="current-color-swatch" class="current-color-swatch"></div>
+        <input id="custom-color-picker" type="color" value="#000000" aria-label="커스텀 색상 선택">
+      </div>
+
+      <div id="palette" class="palette" role="listbox" aria-label="색상 팔레트"></div>
+
+      <div class="pixel-tools">
+        <button id="eraser-button" class="btn" type="button">지우개</button>
+        <button id="clear-button" class="btn" type="button">전체 지우기</button>
+        <button id="save-button" class="btn" type="button">PNG로 저장</button>
+      </div>
+    </aside>
+  </div>
+
+  <p class="pixel-help">클릭하거나 드래그해서 칠하세요. 모바일에서는 손가락으로 그릴 수 있어요.</p>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 My Blog</p>
+</footer>
+
+<script type="module" src="js/theme.js"></script>
+<script type="module" src="js/pixel.js"></script>
+</body>
+</html>
